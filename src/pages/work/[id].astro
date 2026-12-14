@@ -1,0 +1,51 @@
+---
+import PortfolioLayout from "../../layouts/PortfolioLayout.astro";
+import { projects } from "../../data/portfolio";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+---
+
+<PortfolioLayout title={`${project.name} | Jack Ferrence`} description={project.summary}>
+  <article class="wrap project-detail">
+    <header class="project-header">
+      <a class="back-link" href="/#work">← Selected work</a>
+      <p class="eyebrow">{project.name} · {project.field}</p>
+      <h1>{project.headline}</h1>
+      <p class="project-summary">{project.summary}</p>
+      {project.links.length > 0 && (
+        <div class="actions">
+          {project.links.map((link, index) => (
+            <a class:list={["button", index === 0 ? "button-primary" : "button-outline"]} href={link.href}>{link.label}</a>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <figure class="project-figure">
+      <img src={`/projects/${project.image}.webp`} alt={project.alt} width="1120" height="700" fetchpriority="high" />
+      <figcaption>{project.caption}</figcaption>
+    </figure>
+    <div class="project-story">
+      <section>
+        <h2>The problem</h2>
+        <p>{project.context}</p>
+      </section>
+      <section>
+        <h2>My contribution</h2>
+        <p>{project.contribution}</p>
+      </section>
+      <section>
+        <h2>What it delivered</h2>
+        <p>{project.result}</p>
+      </section>
+      <section>
+        <h2>Tools and methods</h2>
+        <p>{project.tools}</p>
+      </section>
+    </div>
+  </article>
+</PortfolioLayout>

@@ -2,7 +2,7 @@
 
 [Visit jackferrence.com](https://jackferrence.com/) · [Résumé](https://jackferrence.com/resume/)
 
-My portfolio for technical sales and solutions consulting. It highlights customer-facing work in sales, product demos, e-commerce implementation, and automation. The freelance web design site is available at [/web-design/](https://jackferrence.com/web-design/).
+My portfolio for technical sales, solutions consulting, and AI operations. It includes project screens, case studies, live demos, sample data, and public source links. The freelance web design site is available at [/web-design/](https://jackferrence.com/web-design/).
 
 ## Run locally
 
@@ -20,6 +20,8 @@ Run `npm test` to type-check, build the static site, and verify the production r
 | Path | Purpose |
 | --- | --- |
 | `src/pages/index.astro` | Portfolio homepage |
+| `src/pages/work/[id].astro` | Project case-study pages |
+| `public/projects/` | Project screenshots, workflow illustrations, and sample export |
 | `src/pages/resume.astro` | Web résumé with print styling |
 | `src/data/portfolio.ts` | Profile information and case studies |
 | `src/layouts/PortfolioLayout.astro` | Shared portfolio layout and metadata |

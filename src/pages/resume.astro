@@ -3,42 +3,53 @@ import PortfolioLayout from "../layouts/PortfolioLayout.astro";
 import { portfolio } from "../data/portfolio";
 ---
 
-<PortfolioLayout title="Résumé | Jack Ferrence" description="Technical sales, solutions consulting, and computer science résumé for Jack Ferrence.">
+<PortfolioLayout title="Résumé | Jack Ferrence" description="Selected experience in technical sales, client delivery, AI operations, and product development.">
   <article class="wrap resume" aria-labelledby="resume-title">
     <header class="resume-header">
       <p class="eyebrow">{portfolio.role}</p>
       <h1 id="resume-title">{portfolio.name}</h1>
       <p>{portfolio.location} · <a href={`mailto:${portfolio.email}`}>{portfolio.email}</a></p>
+      <p class="resume-links"><a href={portfolio.linkedin}>LinkedIn</a> · <a href={portfolio.github}>GitHub</a> · <a href="https://jackferrence.com/">jackferrence.com</a></p>
     </header>
 
     <section aria-labelledby="experience-title">
-      <h2 id="experience-title">Experience</h2>
-
+      <h2 id="experience-title">Selected experience</h2>
       <h3>Freelance Technical Consultant</h3>
       <p class="job-meta">2025–Present</p>
       <ul>
-        <li>Global Warrior. Led a website redesign, Shopify store setup, and a 10-mailbox migration to Google Workspace. Guided leadership through platform decisions and rollout.</li>
-        <li>ThermaSight. Built an interactive prototype the client used in a live sales pitch.</li>
-        <li>Get Results Med. Delivered a working provider training and ordering portal in two weeks and refined the workflow with client feedback.</li>
+        <li><a href="/work/thermasight/">ThermaSight</a>. Built an interactive product prototype the client used in a live prospective-customer pitch.</li>
+        <li><a href="/work/global-warrior/">Global Warrior</a>. Led website redesign work and Shopify setup, and migrated 10 mailboxes to Google Workspace.</li>
+        <li><a href="/work/get-results-med/">Get Results Med</a>. Delivered a provider training and ordering portal in two weeks and refined the workflow with client feedback.</li>
       </ul>
 
-      <h3>Digital Storefront & E-Commerce Intern</h3>
-      <p class="job-meta">ArmaJoint · May–August 2024</p>
+      <h3>Founder, Ferrence Supply</h3>
+      <p class="job-meta">2026–Present</p>
+      <ul>
+        <li>Built a <a href="/work/ferrence-supply/">photo-to-listing workflow</a> with pricing rules and CSV export, reducing my listing time from about 15 minutes to under two minutes per item.</li>
+      </ul>
+
+      <h3>Digital Storefront & E-Commerce Intern, ArmaJoint</h3>
+      <p class="job-meta">May–August 2024</p>
       <ul>
         <li>Worked with the founders to launch a Shopify product, build its page, test checkout on desktop and mobile, and resolve launch issues.</li>
       </ul>
     </section>
 
+    <section aria-labelledby="projects-title">
+      <h2 id="projects-title">Selected projects</h2>
+      <p><a href="/work/atlas-chat/">Atlas Chat</a> · Multi-user AI chat workspace with account-scoped history and server-side Claude integration.</p>
+      <p><a href="/work/ufc-predictor/">UFC Fight Predictor</a> · Python pipeline for a two-person capstone covering 6,000+ fights, later extended independently into a public explorer.</p>
+    </section>
+
     <section aria-labelledby="education-title">
-      <h2 id="education-title">Education</h2>
-      <h3>B.S. Computer Science</h3>
-      <p class="job-meta">Biola University · May 2026</p>
-      <p>GPA 3.65 · Dean’s List · NCAA Division II decathlete · 2025 PacWest Conference Champion</p>
+      <h2 id="education-title">Education & honors</h2>
+      <p><strong>B.S. Computer Science</strong> · Biola University · May 2026 · GPA 3.65</p>
+      <p>Dean’s List, academic and athletic scholarships, NCAA Division II decathlete, and <a href={portfolio.athletics}>2025 PacWest decathlon champion</a>.</p>
     </section>
 
     <section aria-labelledby="skills-title">
       <h2 id="skills-title">Skills</h2>
-      <p>Needs discovery, closing, product demonstrations, stakeholder education, Mindbody, Shopify, Google Workspace, Python, JavaScript, SQL, AI automation, and systems integration.</p>
+      <p>Discovery, product demonstrations, stakeholder education, workflow design, AI integration, Python, TypeScript, SQL, Shopify, and Google Workspace.</p>
     </section>
 
     <div class="actions resume-actions">

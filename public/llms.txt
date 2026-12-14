@@ -1,11 +1,11 @@
 # Jack Ferrence
 
-> Technical sales and solutions consulting portfolio based in Newport Beach, California.
+> Portfolio for technical sales, solutions consulting, and AI operations.
 
-Jack Ferrence has a B.S. in Computer Science from Biola University. His work includes a live-pitch product prototype for ThermaSight, a Shopify launch and email migration for Global Warrior, and a provider training and ordering portal for Get Results Med.
+Jack Ferrence has a B.S. in Computer Science from Biola University. This portfolio includes project screenshots, workflow illustrations, live demos, and source code where available.
 
-- [Portfolio and selected work](https://jackferrence.com/)
+- [Portfolio and selected work](https://jackferrence.com/#work)
 - [Résumé](https://jackferrence.com/resume/)
-- [GitHub](https://github.com/jack-ferrence)
 - [LinkedIn](https://www.linkedin.com/in/jack-ferrence-765610210/)
+- [GitHub](https://github.com/jack-ferrence)
 - [Freelance web design](https://jackferrence.com/web-design/)

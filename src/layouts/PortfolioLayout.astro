@@ -9,6 +9,7 @@ interface Props {
 }
 
 const { title, description, home = false } = Astro.props;
+const resume = Astro.url.pathname === "/resume/";
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL("/portfolio-card.png", canonical);
 const person = {
@@ -27,7 +28,7 @@ const person = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#152536" />
+    <meta name="theme-color" content="#112638" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical.href} />
@@ -39,7 +40,7 @@ const person = {
     <meta property="og:image" content={socialImage.href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Jack Ferrence, Technical Sales & Solutions Consulting" />
+    <meta property="og:image:alt" content="Jack Ferrence, Technical Sales, Solutions Consulting & AI Operations" />
     <meta name="twitter:card" content="summary_large_image" />
     {home && <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />}
   </head>
@@ -53,8 +54,9 @@ const person = {
         </a>
         <nav aria-label="Primary">
           <a href="/#work">Work</a>
-          <a href="/resume/" aria-current={!home ? "page" : undefined}>Résumé</a>
+          <a href="/resume/" aria-current={resume ? "page" : undefined}>Résumé</a>
           <a href={portfolio.github}>GitHub</a>
+          <a href={portfolio.linkedin}>LinkedIn</a>
         </nav>
       </div>
     </header>
