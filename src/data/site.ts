@@ -23,11 +23,11 @@ export const site = {
 };
 
 export const navigation = [
-  { href: "/", label: "Home" },
+  { href: "/web-design/", label: "Web Design" },
   { href: "/process/", label: "Process" },
   { href: "/services/", label: "Pricing" },
   { href: "/about/", label: "About" },
-  { href: "/#faq", label: "FAQ" },
+  { href: "/web-design/#faq", label: "FAQ" },
   { href: "/contact/", label: "Contact" },
 ];
 

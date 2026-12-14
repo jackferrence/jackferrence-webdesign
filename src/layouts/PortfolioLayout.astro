@@ -1,0 +1,72 @@
+---
+import { portfolio } from "../data/portfolio";
+import "../styles/portfolio.css";
+
+interface Props {
+  title: string;
+  description: string;
+  home?: boolean;
+}
+
+const { title, description, home = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL("/portfolio-card.png", canonical);
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: portfolio.name,
+  url: new URL("/", canonical).href,
+  jobTitle: portfolio.role,
+  sameAs: [portfolio.github, portfolio.linkedin],
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Biola University" },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#152536" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" type="image/svg+xml" href="/portfolio-mark.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={socialImage.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Jack Ferrence, Technical Sales & Solutions Consulting" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {home && <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="/" aria-label="Jack Ferrence home" aria-current={home ? "page" : undefined}>
+          <img src="/portfolio-mark.svg" width="32" height="32" alt="" />
+          <span>{portfolio.name}</span>
+        </a>
+        <nav aria-label="Primary">
+          <a href="/#work">Work</a>
+          <a href="/resume/" aria-current={!home ? "page" : undefined}>Résumé</a>
+          <a href={portfolio.github}>GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>{portfolio.name} · {portfolio.location}</span>
+        <nav aria-label="Footer">
+          <a href={portfolio.linkedin}>LinkedIn</a>
+          <a href="/web-design/">Freelance web design</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+---
+import PortfolioLayout from "../layouts/PortfolioLayout.astro";
+import { portfolio } from "../data/portfolio";
+---
+
+<PortfolioLayout title="Résumé | Jack Ferrence" description="Technical sales, solutions consulting, and computer science résumé for Jack Ferrence.">
+  <article class="wrap resume" aria-labelledby="resume-title">
+    <header class="resume-header">
+      <p class="eyebrow">{portfolio.role}</p>
+      <h1 id="resume-title">{portfolio.name}</h1>
+      <p>{portfolio.location} · <a href={`mailto:${portfolio.email}`}>{portfolio.email}</a></p>
+    </header>
+
+    <section aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+
+      <h3>Freelance Technical Consultant</h3>
+      <p class="job-meta">2025–Present</p>
+      <ul>
+        <li>Global Warrior. Led a website redesign, Shopify store setup, and a 10-mailbox migration to Google Workspace. Guided leadership through platform decisions and rollout.</li>
+        <li>ThermaSight. Built an interactive prototype the client used in a live sales pitch.</li>
+        <li>Get Results Med. Delivered a working provider training and ordering portal in two weeks and refined the workflow with client feedback.</li>
+      </ul>
+
+      <h3>Digital Storefront & E-Commerce Intern</h3>
+      <p class="job-meta">ArmaJoint · May–August 2024</p>
+      <ul>
+        <li>Worked with the founders to launch a Shopify product, build its page, test checkout on desktop and mobile, and resolve launch issues.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <h3>B.S. Computer Science</h3>
+      <p class="job-meta">Biola University · May 2026</p>
+      <p>GPA 3.65 · Dean’s List · NCAA Division II decathlete · 2025 PacWest Conference Champion</p>
+    </section>
+
+    <section aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <p>Needs discovery, closing, product demonstrations, stakeholder education, Mindbody, Shopify, Google Workspace, Python, JavaScript, SQL, AI automation, and systems integration.</p>
+    </section>
+
+    <div class="actions resume-actions">
+      <button class="button button-primary" type="button" id="print-resume" hidden>Print or save as PDF</button>
+      <a class="button button-outline" href="/#work">See selected work</a>
+    </div>
+  </article>
+</PortfolioLayout>
+
+<script>
+  const printButton = document.querySelector<HTMLButtonElement>("#print-resume");
+  if (printButton) {
+    printButton.hidden = false;
+    printButton.addEventListener("click", () => window.print());
+  }
+</script>

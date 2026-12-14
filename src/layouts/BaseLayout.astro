@@ -22,7 +22,7 @@ const schemas = Array.isArray(structuredData) ? structuredData : [structuredData
 const localBusiness = {
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "ProfessionalService"],
-  "@id": `${site.url}/#business`,
+  "@id": `${site.url}/web-design/#business`,
   name: site.legalName,
   founder: {
     "@type": "Person",
@@ -33,7 +33,7 @@ const localBusiness = {
     },
     sameAs: [site.linkedin],
   },
-  url: site.url,
+  url: `${site.url}/web-design/`,
   telephone: site.phoneDisplay,
   email: site.email,
   image: `${site.url}/og-card.png`,

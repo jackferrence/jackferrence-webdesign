@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Marketing website for Jack Ferrence — websites and Google Business Profile setup for Southern California service companies.",
+  "description": "Jack Ferrence personal portfolio and freelance web design site.",
   "engines": {
     "node": ">=22.13.0"
   },
