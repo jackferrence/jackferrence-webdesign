@@ -16,6 +16,8 @@ const expected = [
   ...projects.flatMap((id) => [`dist/work/${id}/index.html`, `dist/projects/${id}.webp`]),
   "dist/projects/listing-sample.csv",
   "dist/index.html",
+  "dist/automation/index.html",
+  "dist/projects/consignment-sample.webp",
   "dist/resume/index.html",
   "dist/web-design/index.html",
   "dist/services/index.html",
@@ -65,4 +67,10 @@ const services = await readFile("dist/services/index.html", "utf8");
 assert.match(services, /"@type":"FAQPage"/);
 assert.match(services, /"@type":"Service"/);
 
-console.log(`Verified ${expected.length} production files, portfolio links and metadata, and web design markup.`);
+
+assert.ok(home.includes('href="/automation/"'));
+const automation = await readFile("dist/automation/index.html", "utf8");
+for (const fragment of ['href="/work/ferrence-supply/"', 'href="mailto:', 'href="tel:', 'id="export"', 'https://jackferrence.com/automation/', linkedin]) {
+  assert.ok(automation.includes(fragment), 'Missing automation page content ' + fragment);
+}
+console.log(`Verified ${expected.length} production files, portfolio links, automation and web design markup.`);

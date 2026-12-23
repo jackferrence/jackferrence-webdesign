@@ -1,0 +1,161 @@
+---
+import { portfolio } from "../data/portfolio";
+import { site } from "../data/site";
+import "../styles/automation.css";
+
+const title = "Consignment intake & listing automation | Jack Ferrence";
+const description = "See how a seller’s email becomes a listing draft. I build custom intake and review tools for consignment and resale teams in Orange County and beyond.";
+const canonical = new URL("/automation/", Astro.site);
+const mail = 'mailto:' + portfolio.email + '?subject=' + encodeURIComponent('15-minute call about consignment intake') + '&body=' + encodeURIComponent('Hi Jack,\n\nI’d like to talk about a pilot for our shop.\n\nShop name and website: \nWe currently use: \nThe step that takes the most time: \nGood times for a 15-minute call: \n\nThanks,\n');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f8f7f2" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical.href} />
+  <link rel="icon" href="/portfolio-mark.svg" />
+  <meta property="og:title" content={title} />
+  <meta property="og:type" content="website" />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical.href} />
+  <meta property="og:image" content={new URL('/projects/consignment-sample.webp', canonical).href} />
+  <meta property="og:image:alt" content="A sample burgundy shoulder bag for a consignment listing" />
+</head>
+<body id="top">
+  <header class="wrap">
+    <a class="brand" href="/"><img width="33" height="33" src="/portfolio-mark.svg" alt=""/>Jack Ferrence</a>
+    <nav aria-label="Main"><a href="#pilot">Pilot</a><a href="/#work">Portfolio</a><a class="line" href="#contact">Get in touch →</a></nav>
+  </header>
+  <main>
+    <section class="wrap hero">
+      <div class="intro">
+        <p class="label"><span class="dash"></span>Automation for resale shops</p>
+        <h1>From intake email<br/>to <em>listing draft.</em></h1>
+        <p class="lead">I build tools that turn seller photos and notes into draft listings for your shop. Your team checks condition, sets the price and decides what goes live.</p>
+        <div class="actions"><a class="btn" href="#contact">Talk about your shop <span>↓</span></a><a href="#demo" id="try" class="line">Try the demo ↓</a></div>
+      </div>
+      <div class="sample" id="demo" role="region" aria-label="Interactive sample intake" tabindex="-1">
+        <div class="bar">
+          <div class="label"><span class="dot"></span>Interactive sample</div>
+          <span class="code">ITEM &nbsp; 001</span>
+        </div>
+        <div class="product">
+          <img width="820" height="820" fetchpriority="high" src="/projects/consignment-sample.webp" alt="Burgundy shoulder bag with a brass-tone turn lock"/>
+          <div>
+            <p class="label">Seller email</p>
+            <p class="quote">“I have a burgundy leather shoulder bag. A little wear on the corners. It’s 10 inches wide and I still have the dust bag.”</p>
+          </div>
+        </div>
+        <div id="start">
+          <button class="btn wide" id="make" type="button">Create a sample draft <span>→</span></button>
+        </div>
+        <div id="draft" hidden>
+          <p class="label">Review listing</p>
+          <label>Title<input id="itemTitle" maxlength="110" value="Burgundy leather shoulder bag" /></label>
+          <label>Description<textarea rows="3" id="details" maxlength="500">10 inches wide with a brass-tone turn lock. Light wear at the corners. Dust bag included.</textarea></label>
+          <p class="check">Check the material and wear in person. Brand and price are still open.</p>
+          <div class="actions"><button type="button" class="btn" id="export">Download CSV ↓</button><button class="line" type="button" id="reset">Reset demo</button></div>
+          <p role="status" id="status"></p>
+        </div>
+        <p class="note">Fictional example · Preset draft · Nothing is published</p>
+        <noscript>Enable JavaScript to edit the draft, or <a href="/projects/listing-sample.csv">view a sample export</a>.</noscript>
+      </div>
+    </section>
+    <section class="proof">
+      <div class="wrap evidence">
+        <div>
+          <p class="label">My own resale business</p>
+          <h2>About 15 minutes <em>to under 2</em></h2>
+          <p>Time I spent per listing at Ferrence Supply</p>
+        </div>
+        <div>
+          <p>I used to write each listing from scratch. I built a tool that drafted copy from photos, applied my pricing rules and prepared a batch for review. I still checked each item before posting.</p>
+          <a class="line" href="/work/ferrence-supply/">See the workflow and sample export →</a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap split" id="pilot">
+      <div>
+        <p class="label">The paid pilot</p>
+        <h2>Start with ten items.</h2>
+        <p>On a 15-minute call, we’ll identify one step worth testing. I’ll quote a fixed price for the pilot before any work begins.</p>
+      </div>
+      <ol>
+        <li><h3>Show me your process</h3><p>Pick ten past items with customer details removed. Show me one finished listing and the fields your system needs.</p></li>
+        <li><h3>Review a working version</h3><p>I’ll build a review screen for your team and a CSV in your format. Missing details stay flagged for staff.</p></li>
+        <li><h3>Compare time and corrections</h3><p>Try the same ten items both ways. You keep the pilot and export. If the results justify connecting your inbox or store, we can scope that separately.</p></li>
+      </ol>
+    </section>
+    <section class="wrap split contact" id="contact">
+      <div>
+        <p class="label">Newport Beach, California</p>
+        <h2>Where does intake slow down?</h2>
+        <p>Tell me what you use today and which step takes the longest. A short description is enough. Please leave customer details out.</p>
+        <div class="actions"><a class="btn" href={mail}>Request a 15-minute call <span>→</span></a><a class="line" href={site.phoneHref}>{site.phoneDisplay}</a></div>
+        <a class="address" href={mail}>{portfolio.email}</a>
+      </div>
+      <div class="bio">
+        <h3>Jack Ferrence</h3>
+        <p>I’m an independent software developer with a computer science degree from Biola University. I’ve built my own resale tools, set up Shopify for a nonprofit and built a multi-user AI workspace. You’ll work directly with me.</p>
+        <div class="actions"><a class="line" href={portfolio.linkedin}>LinkedIn →</a><a class="line" href="/work/global-warrior/">Shopify project →</a><a class="line" href="/work/atlas-chat/">AI project →</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="/">Jack Ferrence</a><a href="#top">Back to top ↑</a></footer>
+  <script>
+    const demo = document.querySelector<HTMLElement>('#demo')!;
+    const start = document.querySelector<HTMLElement>('#start')!;
+    const draft = document.querySelector<HTMLElement>('#draft')!;
+    const make = document.querySelector<HTMLButtonElement>('#make')!;
+    const title = document.querySelector<HTMLInputElement>('#itemTitle')!;
+    const details = document.querySelector<HTMLTextAreaElement>('#details')!;
+    const status = document.querySelector<HTMLElement>('#status')!;
+    function openDraft() {
+      start.hidden = true;
+      draft.hidden = false;
+      demo.scrollIntoView({block:'start'});
+      draft.setAttribute('tabindex','-1');
+      draft.focus({preventScroll:true});
+    }
+    make.addEventListener('click', openDraft);
+    document.querySelector('#try')!.addEventListener('click', (event) => {
+      event.preventDefault();
+      openDraft();
+    });
+    document.querySelector('#reset')!.addEventListener('click', () => {
+      title.value = title.defaultValue;
+      details.value = details.defaultValue;
+      status.textContent = '';
+      draft.hidden = true;
+      start.hidden = false;
+      make.focus();
+      demo.scrollIntoView({block:'nearest'});
+    });
+    document.querySelector('#export')!.addEventListener('click', () => {
+      if (!title.value.trim() || !details.value.trim()) {
+        status.textContent = 'Enter a title and description to export the draft.';
+        return;
+      }
+      const cell = (input: string) => {
+        const value = input.trim().replace(/^[=+@\-＝＋＠－]/u, "'$&");
+        return '"' + value.replace(/"/g,'""') + '"';
+      };
+      const csv = 'sku,title,description,brand,price,status\r\n' +
+        ['SAMPLE-001',title.value,details.value,'','','Draft'].map(cell).join(',') + '\r\n';
+      const href = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+      const a = document.createElement('a');
+      a.href = href;
+      a.download = 'listing-draft.csv';
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(href), 30000);
+      status.textContent = 'CSV prepared. Brand and price are blank for review.';
+    });
+  </script>
+</body>
+</html>
